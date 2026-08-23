@@ -2,7 +2,7 @@
   "last_generation_date": "2026-08-23",
   "model": "gemini-3.1-flash-lite",
   "total_generated_words": 505,
-  "total_curated_words": 498,
+  "total_curated_words": 505,
   "words_generated_this_run": 10,
-  "remaining_words": -7
+  "remaining_words": 0
 }

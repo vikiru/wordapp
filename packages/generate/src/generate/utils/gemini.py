@@ -98,13 +98,27 @@ def generate_entries(client: genai.Client, model: str, words: list[str]) -> list
     entries = parsed if isinstance(parsed, list) else [parsed]
     if not entries:
         raise ValueError('Gemini returned an empty entry list')
-    validated = []
+    requested_words = set(words)
+    validated: list[GeneratedWord] = []
+    returned_words: set[str] = set()
     for i, entry in enumerate(entries):
         try:
-            validated.append(GeneratedWord.model_validate(entry))
+            validated_entry = GeneratedWord.model_validate(entry)
         except Exception as exc:  # noqa: BLE001 - invalid entry for a word
             word = words[i] if i < len(words) else f'entry-{i}'
             logger.error('generate: Failed to validate entry for {}: {}.', word, exc)
+            continue
+
+        word = validated_entry.word.strip().lower()
+        if word not in requested_words:
+            logger.warning('generate: Ignoring unrequested model output {!r}.', validated_entry.word)
+            continue
+        if word in returned_words:
+            logger.warning('generate: Ignoring duplicate model output {!r}.', validated_entry.word)
+            continue
+        validated_entry.word = word
+        returned_words.add(word)
+        validated.append(validated_entry)
 
     # Validate WOTD selection: ensure exactly one word has is_wotd=True
     return ensure_single_wotd(validated)
