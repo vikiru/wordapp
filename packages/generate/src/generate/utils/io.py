@@ -30,25 +30,23 @@ def load_generated_words() -> set[str]:
 
 def write_outputs(
     entries: list[GeneratedWord],
-    words: list[str],
-    curated_count: int,
-    remaining: int,
+    generated_words: set[str],
+    curated_words: list[str],
     *,
     generation_date: date | None = None,
     model: str,
 ) -> None:
     GENERATED_DATA_FILE.write_bytes(orjson.dumps([entry.model_dump() for entry in entries]))
 
-    with GENERATED_WORDS_FILE.open('a', encoding='utf-8') as fh:
-        for word in words:
-            fh.write(f'{word}\n')
+    ordered_generated_words = [word for word in curated_words if word in generated_words]
+    GENERATED_WORDS_FILE.write_text('\n'.join(ordered_generated_words) + '\n', encoding='utf-8')
 
     metadata = GeneratedMetadata(
         last_generation_date=(generation_date or date.today()).isoformat(),
         model=model,
-        total_generated_words=len(load_generated_words()),
-        total_curated_words=curated_count,
+        total_generated_words=len(ordered_generated_words),
+        total_curated_words=len(curated_words),
         words_generated_this_run=len(entries),
-        remaining_words=remaining,
+        remaining_words=len(curated_words) - len(ordered_generated_words),
     )
     GENERATION_METADATA_FILE.write_bytes(orjson.dumps(metadata.model_dump(), option=orjson.OPT_INDENT_2))

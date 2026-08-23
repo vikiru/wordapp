@@ -64,21 +64,21 @@ def main() -> None:
 
     curated = load_curated_words()
     generated = load_generated_words()
+    generated_curated = generated.intersection(curated)
     logger.info(
         'generate: Loaded {} curated words, {} already generated. Target date: {}.',
         len(curated),
-        len(generated),
+        len(generated_curated),
         target_date,
     )
 
-    words = select_words(curated, generated)
+    words = select_words(curated, generated_curated)
     if not words:
         logger.info('generate: Pool exhausted; writing empty run metadata.')
         write_outputs(
             entries=[],
-            words=[],
-            curated_count=len(curated),
-            remaining=0,
+            generated_words=generated_curated,
+            curated_words=curated,
             generation_date=target_date,
             model=model,
         )
@@ -95,13 +95,11 @@ def main() -> None:
 
     generated_count = len(entries)
     failed_count = len(words) - generated_count
-    remaining = len(curated) - len(generated) - generated_count
-
+    generated_after_run = generated_curated | {entry.word for entry in entries}
     write_outputs(
         entries=entries,
-        words=[entry.word for entry in entries],
-        curated_count=len(curated),
-        remaining=remaining,
+        generated_words=generated_after_run,
+        curated_words=curated,
         generation_date=target_date,
         model=model,
     )
@@ -109,7 +107,7 @@ def main() -> None:
     log_run_summary(
         generated_count=generated_count,
         failed_count=failed_count,
-        remaining=remaining,
+        remaining=len(curated) - len(generated_after_run),
     )
 
 

@@ -414,12 +414,18 @@ ruse
 salient
 saunter
 savor
+holonym
 scour
+hypernym
 scrutinize
 semantics
+lemmatization
 sentient
+meronym
 serendipity
+monosemy
 serenity
+parsing
 shimmer
 shrewd
 shrouded
@@ -428,6 +434,7 @@ simile
 skirmish
 sleight
 solace
+tenses
 solitude
 somber
 splendor
