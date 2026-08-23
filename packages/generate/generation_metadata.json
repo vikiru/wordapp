@@ -1,8 +1,8 @@
 {
-  "last_generation_date": "2026-08-22",
+  "last_generation_date": "2026-08-23",
   "model": "gemini-3.1-flash-lite",
-  "total_generated_words": 495,
+  "total_generated_words": 505,
   "total_curated_words": 498,
   "words_generated_this_run": 10,
-  "remaining_words": 3
+  "remaining_words": -7
 }
