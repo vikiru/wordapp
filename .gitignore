@@ -1,9 +1,12 @@
+*.md
+plans
+todos.md
+experiments/
+research/
+
 .astro
 .docusaurus
 
-todos.md
-*.md
-plans
 public/data/*.json
 src/data/*.json
 !src/data/.gitkeep
@@ -143,6 +146,17 @@ dist
 .pnp.*
 
 pyrefly.toml
+frontend/src/data/*.json
+packages/curate/web2_wordnet_cache.json
+packages/curate/curated_words_cache_analysis.json
+packages/curate/profanity.txt
+packages/.venv/
+packages/logs/
+packages/generate/generated_data.json
+__pycache__/
+.ruff_cache/
+*.egg-info/
+
 openspec
 .agents
 .agent
@@ -158,7 +172,6 @@ skills-lock.json
 .cospec
 .gemini
 .qwen
-.vscode/
 .kilocode
 .opencode
 .hermes
@@ -176,8 +189,7 @@ skills-lock.json
 .claude
 .continue
 .trae
-.cline 
-.agent
+.cline
 .amazonq
 .augment
 .clinerules
@@ -191,15 +203,4 @@ skills-lock.json
 .iflow
 .qoder
 .roo
-
-
-frontend/src/data/*.json
-packages/curate/web2_wordnet_cache.json
-packages/curate/curated_words_cache_analysis.json
-packages/curate/profanity.txt
-packages/.venv/
-packages/logs/
-packages/generate/generated_data.json
-__pycache__/
-.ruff_cache/
-*.egg-info/
+.zvec-grep

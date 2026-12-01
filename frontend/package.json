@@ -7,17 +7,18 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "lint": "pnpm oxlint && pnpm biome check",
+    "lint": "pnpm lint:oxlint && biome lint .",
     "lint:oxlint": "oxlint",
-    "lint:biome": "biome check",
-    "format": "pnpm prettier --write \"**/*.astro\" && pnpm oxfmt --write . && pnpm biome format --write .",
-    "format:check": "pnpm prettier --check \"**/*.astro\" && pnpm oxfmt --check . && pnpm biome format .",
-    "typecheck": "tsc --noEmit",
+    "lint:biome": "biome lint .",
+    "format": "oxfmt --write . && biome format --write .",
+    "format:check": "oxfmt --check . && biome format .",
+    "typecheck": "pnpm lint:typecheck",
     "prebuild": "node --import tsx src/lib/validation/validate-data.ts && node --import tsx src/features/search/build-index.ts",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "astro-check": "astro check"
+    "astro-check": "astro check",
+    "lint:typecheck": "astro sync && oxlint --type-aware --type-check"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -46,11 +47,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/lodash": "~4.17.25",
-    "oxlint": "^1.78.0",
-    "oxlint-tsgolint": "^7.0.2001",
-    "prettier": "^3.3.3",
-    "prettier-plugin-astro": "^0.14.1",
     "schema-dts": "^2.0.0",
+    "tsrs": "7.1.0-beta.tsrs5",
     "tsx": "^4.23.8",
     "typescript": "^5.9.3"
   }

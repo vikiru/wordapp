@@ -10,6 +10,7 @@ dev = ["poethepoet>=0.48.0", "pyrefly>=1.1.1", "ruff>=0.16.0", "ty>=0.0.65"]
 
 [tool.uv]
 package = false
+exclude-newer = "7 days"
 
 [tool.uv.workspace]
 members = ["config", "curate", "generate", "data"]
@@ -48,18 +49,21 @@ skip-magic-trailing-comma = false
 
 [tool.pyrefly]
 preset = "strict"
+python-version = "3.13"
 project-includes = ["config/src", "curate/src", "generate/src", "data/src"]
 search-path = ["config/src", "curate/src", "generate/src", "data/src"]
 
 [tool.ty.environment]
 python = ".venv"
+python-version = "3.13"
 root = ["config/src", "curate/src", "generate/src", "data/src"]
 
 [tool.ty.src]
 include = ["config/**/*.py", "curate/**/*.py", "data/**/*.py", "generate/src/**/*.py"]
+exclude = [".venv/**"]
 
 [tool.poe.tasks]
 format = "ruff format ."
 lint = "ruff check --fix ."
-typecheck = { shell = "uv sync --all-packages && python -m pyrefly check" }
-ty = "ty check"
+typecheck = "uv run --locked --all-packages --dev pyrefly check"
+ty = "uv run --locked --all-packages --dev ty check"

@@ -1,7 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
-  "ignoreDependencies": ["@typescript/native", "lint-staged", "tsx"],
-  "ignoreBinaries": ["uv"],
+  "ignoreDependencies": [
+    "tsx"
+  ],
+  "ignoreBinaries": [
+    "uv"
+  ],
   "workspaces": {
     "frontend": {
       "entry": [
@@ -13,7 +17,6 @@
         "!node_modules/**",
         "!dist/**",
         "!.astro/**",
-        "!src/shared/components/ui/starwind/**",
         "!src/shared/components/ui/starwind/**"
       ],
       "ignoreDependencies": [
@@ -32,7 +35,7 @@
         "tailwind-variants",
         "tailwindcss",
         "tw-animate-css",
-        "prettier-plugin-astro"
+        "tsrs"
       ]
     }
   },
@@ -40,5 +43,7 @@
     "interface": true,
     "type": true
   },
-  "tags": ["-lintignore"]
+  "tags": [
+    "-lintignore"
+  ]
 }

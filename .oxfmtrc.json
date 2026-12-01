@@ -12,18 +12,32 @@
   "sortImports": true,
   "sortTailwindcss": {
     "stylesheet": "frontend/src/styles/globals.css",
-    "functions": ["cn", "clsx"],
+    "functions": [
+      "cn",
+      "clsx"
+    ],
     "preserveWhitespace": false
   },
   "ignorePatterns": [
-    "frontend/src/shared/components/ui/starwind",
     "frontend/src/shared/components/ui/starwind",
     "frontend/node_modules",
     "frontend/dist",
     "frontend/.astro",
     "frontend/src/data",
-    "frontend/**/*.astro",
     "frontend/**/*.css",
     "frontend/**/*.json"
+  ],
+  "astro": {},
+  "overrides": [
+    {
+      "files": [
+        "**/*.astro"
+      ],
+      "options": {
+        "trailingComma": "es5",
+        "sortImports": false,
+        "sortTailwindcss": false
+      }
+    }
   ]
 }
