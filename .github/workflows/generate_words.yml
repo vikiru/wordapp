@@ -10,11 +10,16 @@ on:
   # schedule:
   #   - cron: '0 0 * * *' # midnight UTC daily
 
+concurrency:
+  group: generate-words
+  cancel-in-progress: false
+
 jobs:
   generate:
+    name: Generate and publish words
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # Push generated word data.
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MONGODB_URI: ${{ secrets.MONGODB_URI }}
@@ -23,18 +28,18 @@ jobs:
         working-directory: packages
     steps:
       - name: Checkout repo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d
+      - name: Setup uv
+        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v6.8.1
         with:
           enable-cache: false
           python-version: '3.13'
 
       - name: Install deps (selective)
-        run: uv sync --all-packages --no-install-package curate
+        run: uv sync --locked --all-packages --no-install-package curate
 
       - name: Generate with Gemini
         run: uv run --no-sync python -m generate.main
