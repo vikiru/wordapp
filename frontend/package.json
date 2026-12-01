@@ -45,7 +45,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@types/lodash": "~4.17.25",
     "schema-dts": "^2.0.0",
     "tsrs": "7.1.0-beta.tsrs5",
