@@ -25,6 +25,8 @@ const wordCount = days.reduce((sum, day) => sum + day.data.length, 0);
     </span>
   </div>
   <div class="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-    {days.map((day) => <ArchiveDayCard day={day} />)}
+    {days.map((day) => (
+      <ArchiveDayCard day={day} />
+    ))}
   </div>
 </section>

@@ -27,11 +27,9 @@ const ipa = formatIpa(pronunciation.ipa);
       </div>
       <div class="flex flex-wrap items-baseline gap-x-3">
         {ipa && <span class="font-ipa text-lg text-muted-foreground">{ipa}</span>}
-        {
-          pronunciation.phonetic && (
-            <span class="text-sm font-medium text-muted-foreground">{pronunciation.phonetic}</span>
-          )
-        }
+        {pronunciation.phonetic && (
+          <span class="text-sm font-medium text-muted-foreground">{pronunciation.phonetic}</span>
+        )}
       </div>
     </div>
     <span class="shrink-0 text-xs text-muted-foreground">{formatDate(generationDate)}</span>
@@ -39,6 +37,8 @@ const ipa = formatIpa(pronunciation.ipa);
 </CardHeader>
 <CardContent>
   <div class="flex flex-wrap gap-2">
-    {posTags.map((pos) => <Badge variant="secondary">{capitalize(pos)}</Badge>)}
+    {posTags.map((pos) => (
+      <Badge variant="secondary">{capitalize(pos)}</Badge>
+    ))}
   </div>
 </CardContent>

@@ -34,21 +34,19 @@ const nextDisabled = current >= totalPages;
         aria-disabled={prevDisabled ? 'true' : undefined}
       />
     </PaginationItem>
-    {
-      items.map((item) =>
-        item === 'ellipsis' ? (
-          <PaginationItem>
-            <PaginationEllipsis />
-          </PaginationItem>
-        ) : (
-          <PaginationItem>
-            <PaginationLink href={href(item)} isActive={item === current}>
-              {item}
-            </PaginationLink>
-          </PaginationItem>
-        )
+    {items.map((item) =>
+      item === 'ellipsis' ? (
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+      ) : (
+        <PaginationItem>
+          <PaginationLink href={href(item)} isActive={item === current}>
+            {item}
+          </PaginationLink>
+        </PaginationItem>
       )
-    }
+    )}
     <PaginationItem>
       <PaginationNext
         href={nextHref}

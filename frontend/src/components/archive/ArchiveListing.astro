@@ -27,17 +27,15 @@ for (const day of visibleDays) {
 }
 ---
 
-{
-  visibleDays.length > 0 ? (
-    <div class="flex flex-col gap-12">
-      {months.map((m) => (
-        <ArchiveMonth label={m.label} days={m.days} />
-      ))}
-    </div>
-  ) : (
-    <p class="text-muted-foreground">No generation days recorded yet.</p>
-  )
-}
+{visibleDays.length > 0 ? (
+  <div class="flex flex-col gap-12">
+    {months.map((m) => (
+      <ArchiveMonth label={m.label} days={m.days} />
+    ))}
+  </div>
+) : (
+  <p class="text-muted-foreground">No generation days recorded yet.</p>
+)}
 <div class="mt-8">
   <PaginationNav page={page} totalPages={totalPages} href={pageHref} />
 </div>

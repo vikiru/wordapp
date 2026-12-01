@@ -19,16 +19,14 @@ const { words } = Astro.props;
     </span>
   </div>
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-    {
-      words.map((w) => (
-        <WordCard
-          word={w.data.word}
-          pos={w.data.pos_tags}
-          definition={w.data.senses[0]?.definition ?? ''}
-          date={shortDate(w.data.generation_date)}
-          href={`/words/${slugify(w.data.word)}`}
-        />
-      ))
-    }
+    {words.map((w) => (
+      <WordCard
+        word={w.data.word}
+        pos={w.data.pos_tags}
+        definition={w.data.senses[0]?.definition ?? ''}
+        date={shortDate(w.data.generation_date)}
+        href={`/words/${slugify(w.data.word)}`}
+      />
+    ))}
   </div>
 </section>

@@ -25,34 +25,26 @@ const { word, pos, definition, date, href, ipa, corner = 'date', dataId, dataPos
 >
   <div class="flex items-start justify-between gap-3">
     <div class="flex flex-col gap-1">
-      <h3
-        class="font-heading text-2xl text-foreground transition-colors group-hover:text-primary motion-reduce:transition-none"
-      >
+      <h3 class="font-heading text-2xl text-foreground transition-colors group-hover:text-primary motion-reduce:transition-none">
         {word}
       </h3>
-      {
-        pos.length > 0 && (
-          <div class="flex flex-wrap gap-1.5">
-            {pos.map((p) => (
-              <span class="text-small uppercase tracking-widest text-primary">{capitalize(p)}</span>
-            ))}
-          </div>
-        )
-      }
+      {pos.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {pos.map((p) => (
+            <span class="text-small uppercase tracking-widest text-primary">{capitalize(p)}</span>
+          ))}
+        </div>
+      )}
     </div>
-    {
-      corner === 'ipa' && ipa ? (
-        <Badge variant="outline" class="font-ipa">
-          {ipa}
-        </Badge>
-      ) : (
-        <span class="font-mono text-small text-muted-foreground">{date}</span>
-      )
-    }
+    {corner === 'ipa' && ipa ? (
+      <Badge variant="outline" class="font-ipa">
+        {ipa}
+      </Badge>
+    ) : (
+      <span class="font-mono text-small text-muted-foreground">{date}</span>
+    )}
   </div>
-  <p
-    class="font-serif leading-relaxed text-muted-foreground transition-colors line-clamp-3 group-hover:text-foreground motion-reduce:transition-none"
-  >
+  <p class="font-serif leading-relaxed text-muted-foreground transition-colors line-clamp-3 group-hover:text-foreground motion-reduce:transition-none">
     {definition}
   </p>
 </a>

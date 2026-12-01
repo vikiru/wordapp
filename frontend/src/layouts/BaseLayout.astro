@@ -45,7 +45,9 @@ const pageTitle = `${title} | Wordapp`;
         description,
       }}
     />
-    {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {jsonLd.map((data) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
   </head>
   <body class="flex min-h-dvh flex-col bg-background text-foreground">
     <Navbar />

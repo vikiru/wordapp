@@ -11,22 +11,20 @@ const { title, help } = Astro.props;
 
 <h2 class="flex flex-wrap items-center gap-2 text-h3">
   {title}
-  {
-    help && (
-      <Tooltip>
-        <TooltipTrigger>
-          <button
-            type="button"
-            class="text-muted-foreground transition-colors hover:text-primary motion-reduce:transition-none"
-            aria-label={`About ${title}`}
-          >
-            <Info size={15} />
-          </button>
-        </TooltipTrigger>
-        <TooltipContent side="right" align="start">
-          {help}
-        </TooltipContent>
-      </Tooltip>
-    )
-  }
+  {help && (
+    <Tooltip>
+      <TooltipTrigger>
+        <button
+          type="button"
+          class="text-muted-foreground transition-colors hover:text-primary motion-reduce:transition-none"
+          aria-label={`About ${title}`}
+        >
+          <Info size={15} />
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side="right" align="start">
+        {help}
+      </TooltipContent>
+    </Tooltip>
+  )}
 </h2>
